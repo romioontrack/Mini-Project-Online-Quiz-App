@@ -1,0 +1,62 @@
+package com.nt.elevate;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+class Question {
+    String questionText;
+    String[] options;
+    int correctOption; // index starting from 1
+
+    Question(String questionText, String[] options, int correctOption) {
+        this.questionText = questionText;
+        this.options = options;
+        this.correctOption = correctOption;
+    }
+
+    boolean isCorrect(int answer) {
+        return answer == correctOption;
+    }
+}
+
+public class QuizApp {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // 1. Create questions
+        List<Question> questions = new ArrayList<>();
+        questions.add(new Question("What is the capital of India?",
+                new String[]{"1. Mumbai", "2. Delhi", "3. Kolkata", "4. Chennai"}, 2));
+        questions.add(new Question("Which planet is known as the Red Planet?",
+                new String[]{"1. Venus", "2. Mars", "3. Jupiter", "4. Saturn"}, 2));
+        questions.add(new Question("Who is known as the father of Java?",
+                new String[]{"1. Dennis Ritchie", "2. Bjarne Stroustrup", "3. James Gosling", "4. Guido van Rossum"}, 3));
+
+        int score = 0;
+
+        System.out.println("==== Welcome to the Quiz App ====");
+        for (int i = 0; i < questions.size(); i++) {
+            Question q = questions.get(i);
+            System.out.println("\nQ" + (i + 1) + ": " + q.questionText);
+            for (String option : q.options) {
+                System.out.println(option);
+            }
+            System.out.print("Your answer (1-4): ");
+            int userAnswer = sc.nextInt();
+
+            if (q.isCorrect(userAnswer)) {
+                System.out.println("✅ Correct!");
+                score++;
+            } else {
+                System.out.println("❌ Wrong! Correct answer is: " + q.correctOption);
+            }
+        }
+
+        // 3. Display final score
+        System.out.println("\n==== Quiz Over ====");
+        System.out.println("Your Score: " + score + " / " + questions.size());
+
+        sc.close();
+    }
+}
